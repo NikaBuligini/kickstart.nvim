@@ -1,8 +1,8 @@
 return {
   'stevearc/oil.nvim',
   opts = {
-    -- Telescope File Browser owns directory buffers; Oil is opened explicitly with -.
-    default_file_explorer = false,
+    -- Oil owns directory buffers (nvim ., :e dir) and replaces netrw.
+    default_file_explorer = true,
     keymaps = {
       gs = {
         callback = function() require('grug-far').open { prefills = { paths = require('oil').get_current_dir() } } end,

@@ -1,6 +1,5 @@
 return {
   { 'NMAC427/guess-indent.nvim', opts = {} },
-  { 'windwp/nvim-autopairs', event = 'InsertEnter', opts = {} },
   {
     'nvim-mini/mini.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter-textobjects' },
@@ -15,6 +14,9 @@ return {
         },
       }
       require('mini.icons').setup()
+      -- Lets plugins that expect nvim-web-devicons (Telescope) use mini.icons.
+      require('mini.icons').mock_nvim_web_devicons()
+      require('mini.pairs').setup()
       require('mini.surround').setup()
       require('mini.splitjoin').setup()
       -- Keep gr available for LSP actions; use gR for the replace operator.

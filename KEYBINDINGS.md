@@ -34,7 +34,6 @@ Tables list configured mappings unless marked as defaults; buffer-local mappings
 | `<leader>pz`       | N    | FFF: fuzzy grep, with fuzzy/plain modes                   |
 | `<leader>pw`       | N    | FFF: grep with the word under the cursor prefilled        |
 | `<leader>sf`       | N    | Telescope: find files, including hidden files             |
-| `<leader>sb`       | N    | Telescope: file browser                                   |
 | `<leader>sg`       | N    | Telescope: live grep                                      |
 | `<leader>sg`       | V    | Telescope: grep the selection                             |
 | `<leader>sw`       | N    | Telescope: grep the current word                          |
@@ -89,7 +88,7 @@ These are installed plugin defaults, active inside the picker rather than your e
 
 ## Browse directories
 
-`-` opens Oil explicitly; Telescope File Browser handles directory buffers by default. Edit filenames as text in Oil, then use `:w` to apply filesystem changes.
+`-` opens Oil, and Oil also handles directory buffers (`nvim .`, `:e dir`). Edit filenames as text in Oil, then use `:w` to apply filesystem changes.
 
 | Key                         | Context           | Action                                               |
 | --------------------------- | ----------------- | ---------------------------------------------------- |
