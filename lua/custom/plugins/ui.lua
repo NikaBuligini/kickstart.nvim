@@ -25,9 +25,9 @@ return {
       require('tokyonight').setup {
         styles = { comments = { italic = false } },
         on_highlights = function(hl, c)
-          hl.htmlTagName = { fg = c.blue }
-          hl.tsxTagName = { fg = c.yellow }
-          hl.typescriptVariableDeclaration = { fg = c.yellow }
+          hl['@tag'] = { fg = c.blue }
+          hl['@tag.tsx'] = { fg = c.yellow }
+          hl['@tag.builtin.tsx'] = { fg = c.yellow }
         end,
       }
       vim.cmd.colorscheme 'tokyonight-moon'

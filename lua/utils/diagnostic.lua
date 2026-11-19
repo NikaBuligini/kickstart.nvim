@@ -16,7 +16,7 @@ function M.set_loclist_with_metadata()
       bufnr = d.bufnr,
       lnum = d.lnum + 1, -- Convert from 0-based to 1-based indexing
       col = d.col + 1, -- Convert from 0-based to 1-based
-      text = string.format('[%s] %s (%s)', d.source or 'Unknown', d.message, d.code), -- Include source and code
+      text = string.format('[%s] %s%s', d.source or 'Unknown', d.message, d.code and (' (' .. d.code .. ')') or ''), -- Include source and code
       type = d.severity == vim.diagnostic.severity.ERROR and 'E'
         or d.severity == vim.diagnostic.severity.WARN and 'W'
         or d.severity == vim.diagnostic.severity.INFO and 'I'
