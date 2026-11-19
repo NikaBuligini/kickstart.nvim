@@ -12,7 +12,7 @@ Quick reference for your current Neovim setup.
 
 ## Read the notation
 
-`<leader>` and `<localleader>` both mean **Space**: `<leader>sf` is Space, then s, then f. Keys are case-sensitive: `grd` and `grD`, or `<leader>hr` and `<leader>hR`, do different things.
+`<leader>` and `<localleader>` both mean **Space**: `<leader>sf` is Space, then s, then f. Keys are case-sensitive: `grd` and `grD`, or `<leader>gr` and `<leader>gR`, do different things.
 
 | Notation                      | Meaning                                                              |
 | ----------------------------- | -------------------------------------------------------------------- |
@@ -301,16 +301,13 @@ Hunk mappings are local to buffers where Gitsigns attaches; `<leader>lg` is glob
 | --------------------------- | ---- | --------------------------------------------------------------- |
 | `<leader>lg`                | N    | Open LazyGit                                                    |
 | `]c` / `[c`                 | N    | Next / previous hunk; use built-in diff navigation in diff mode |
-| `<leader>hs`                | N, V | Stage hunk / selected lines                                     |
-| `<leader>hr`                | N, V | Reset hunk / selected lines                                     |
-| `<leader>hS`                | N    | Stage entire buffer                                             |
-| `<leader>hR`                | N    | Reset entire buffer                                             |
-| `<leader>hu`                | N    | Call `stage_hunk` again; on a staged hunk, unstage it           |
-| `<leader>hp`                | N    | Preview hunk                                                    |
-| `<leader>hb`                | N    | Show line blame                                                 |
-| `<leader>hd` / `<leader>hD` | N    | Diff against index / last commit                                |
-
-`<leader>hu` is labeled “undo stage hunk,” but it is not an undo-last-stage command: it calls the same function as `<leader>hs`.
+| `<leader>gs`                | N, V | Stage hunk / selected lines; on a staged hunk, unstage it       |
+| `<leader>gr`                | N, V | Reset hunk / selected lines                                     |
+| `<leader>gS`                | N    | Stage entire buffer                                             |
+| `<leader>gR`                | N    | Reset entire buffer                                             |
+| `<leader>gp`                | N    | Preview hunk                                                    |
+| `<leader>gb`                | N    | Show line blame                                                 |
+| `<leader>gd` / `<leader>gD` | N    | Diff against index / last commit                                |
 
 ---
 

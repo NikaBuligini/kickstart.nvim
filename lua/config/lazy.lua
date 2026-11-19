@@ -5,4 +5,9 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup { { import = 'custom.plugins' } }
+require('lazy').setup({ { import = 'custom.plugins' } }, {
+  install = { colorscheme = { 'tokyonight-moon' } },
+  change_detection = { notify = false },
+  -- No installed plugin needs luarocks dependencies.
+  rocks = { enabled = false },
+})

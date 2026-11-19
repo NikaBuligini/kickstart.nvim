@@ -50,16 +50,6 @@ return {
           vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end,
       })
-      -- Folds are window-local, so configure them whenever a buffer enters a window.
-      vim.api.nvim_create_autocmd({ 'BufWinEnter', 'FileType' }, {
-        group = group,
-        callback = function(event)
-          if vim.bo[event.buf].buftype ~= '' then return end
-          local ok, parser = pcall(vim.treesitter.get_parser, event.buf)
-          vim.wo.foldmethod = ok and parser and 'expr' or 'manual'
-          vim.wo.foldexpr = ok and parser and 'v:lua.vim.treesitter.foldexpr()' or '0'
-        end,
-      })
     end,
   },
   {

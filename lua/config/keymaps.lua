@@ -22,10 +22,4 @@ vim.keymap.set('v', '<leader>x', ':lua<CR>', { desc = 'Execute Lua code for visu
 vim.keymap.set('n', '<leader>cb', '<cmd>%bd|e#<CR>', { desc = '[C]lear All [B]uffers but current' })
 vim.keymap.set('n', '<leader>rl', '<cmd>lsp restart<CR>', { desc = '[R]estart [L]sp' })
 
-vim.keymap.set('n', '<leader>st', function()
-  vim.cmd.vnew()
-  vim.cmd.term()
-  vim.cmd.wincmd 'J'
-  vim.cmd.startinsert()
-  vim.api.nvim_win_set_height(0, 15)
-end, { desc = '[S]mall [T]erminal' })
+vim.keymap.set('n', '<leader>st', '<cmd>botright 15split | terminal<CR><cmd>startinsert<CR>', { desc = '[S]mall [T]erminal' })

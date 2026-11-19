@@ -10,7 +10,7 @@ return {
         { '<leader>p', group = 'FFF pickers' },
         { '<leader>u', group = 'Toggles' },
         { '<leader>t', group = 'Tests' },
-        { '<leader>h', group = 'Git hunks', mode = { 'n', 'x' } },
+        { '<leader>g', group = 'Git hunks', mode = { 'n', 'x' } },
         { '<leader>l', group = 'LazyGit' },
         { '<leader>c', group = 'Code' },
         { '<leader>w', group = 'Sessions' },
