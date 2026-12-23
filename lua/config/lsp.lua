@@ -5,7 +5,7 @@ function M.setup()
   vim.api.nvim_create_autocmd('LspAttach', {
     group = group,
     callback = function(event)
-      local function map(keys, callback, desc, mode) vim.keymap.set(mode or 'n', keys, callback, { buffer = event.buf, desc = 'LSP: ' .. desc }) end
+      local function map(keys, callback, desc, mode) vim.keymap.set(mode or 'n', keys, callback, { buf = event.buf, desc = 'LSP: ' .. desc }) end
       local function picker(name)
         return function() require('telescope.builtin')[name]() end
       end
@@ -46,12 +46,12 @@ function M.setup()
         local highlights = vim.api.nvim_create_augroup('config-lsp-highlight-' .. event.buf, { clear = true })
         vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
           group = highlights,
-          buffer = event.buf,
+          buf = event.buf,
           callback = vim.lsp.buf.document_highlight,
         })
         vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
           group = highlights,
-          buffer = event.buf,
+          buf = event.buf,
           callback = vim.lsp.buf.clear_references,
         })
       end

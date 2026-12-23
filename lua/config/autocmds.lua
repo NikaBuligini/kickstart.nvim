@@ -1,9 +1,9 @@
 local group = vim.api.nvim_create_augroup('config-autocmds', { clear = true })
 
-vim.api.nvim_create_autocmd('TextYankPost', {
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = group,
-  desc = 'Highlight yanked text',
-  callback = function() vim.hl.on_yank() end,
+  desc = 'Highlight yanked and put text',
+  callback = function() vim.hl.hl_op() end,
 })
 
 vim.api.nvim_create_autocmd('DirChanged', {
@@ -18,6 +18,6 @@ vim.api.nvim_create_autocmd('TermOpen', {
     vim.opt_local.number = false
     vim.opt_local.relativenumber = false
     if vim.bo[event.buf].filetype == 'lazygit' then vim.bo[event.buf].bufhidden = 'wipe' end
-    vim.keymap.set('t', '<C-q>', '<C-\\><C-n>:bdelete!<CR>', { buffer = event.buf, silent = true })
+    vim.keymap.set('t', '<C-q>', '<C-\\><C-n>:bdelete!<CR>', { buf = event.buf, silent = true })
   end,
 })

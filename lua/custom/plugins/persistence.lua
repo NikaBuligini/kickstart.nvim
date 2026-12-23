@@ -13,6 +13,9 @@ return {
       nested = true,
       once = true,
       callback = function()
+        -- :restart restores its own session; loading persistence's would replace it.
+        if vim.v.startreason == 'restart' then return end
+
         if stdin or vim.fn.argc() > 0 or vim.o.diff or #vim.api.nvim_list_uis() == 0 then return end
         require('persistence').load()
       end,

@@ -25,7 +25,7 @@ vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 -- Returns no folds for buffers without a Tree-sitter parser.
 vim.o.foldmethod = 'expr'
-vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldexpr = vim.treesitter.foldexpr
 vim.o.winborder = 'rounded'
 vim.o.title = true
 vim.o.titlelen = 0

@@ -47,7 +47,7 @@ return {
           local ok, parser = pcall(vim.treesitter.language.add, language)
           if not ok or not parser then return end
           vim.treesitter.start(event.buf, language)
-          vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          vim.bo[event.buf].indentexpr = require('nvim-treesitter').indentexpr
         end,
       })
     end,
